@@ -1,5 +1,5 @@
 // Network first so updates show up straight away; cached copy when offline.
-const C='petik-v1',FILES=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
+const C='petik-v2',FILES=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;

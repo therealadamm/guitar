@@ -35,13 +35,45 @@ main{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px)
 .view{display:none}.view.on{display:block}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;margin-bottom:12px}
 .hd h1{font-size:32px;line-height:1.05;font-weight:600;letter-spacing:-.01em}
-.tabs{position:fixed;inset:auto 0 0 0;display:grid;grid-template-columns:repeat(4,1fr);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);z-index:5}
+.tabs{position:fixed;inset:auto 0 0 0;display:grid;grid-template-columns:repeat(5,1fr);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);z-index:5}
 .tabs a{display:grid;justify-items:center;gap:2px;padding:6px 0;color:var(--ink3);text-decoration:none;font-size:12px;font-weight:500;border-radius:10px}
 .tabs a.on{color:var(--ink)}
 .tabs a.on svg{stroke:var(--acc)}
 body.running .tabs{display:none}
 </style>
 <main>
+
+<!-- TRAIN -->
+<style>
+.sh{font-size:20px;font-weight:600;margin:24px 0 8px}
+.ready{background:var(--s1);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.ready p{font-size:15px;color:var(--ink2)}.ready b{font-size:28px;color:var(--ink);font-weight:650;margin-right:4px}
+.num{width:28px;height:28px;flex:none;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:14px;font-weight:600;margin-right:8px}
+.item.done .num{background:var(--good);color:var(--bg)}.item.done b{color:var(--ink2)}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tools button{background:var(--s1);border:0;border-radius:14px;padding:14px;text-align:left;min-height:96px;display:grid;align-content:space-between;gap:6px}
+.tools b{font-weight:600;font-size:16px}.tools span{font-size:13px;color:var(--ink2);line-height:1.35}
+.sel{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--s1);padding:0 10px;font-size:16px;width:100%}
+.big{display:flex;align-items:baseline;justify-content:space-between}.big b{font-size:88px;line-height:1;font-weight:650;letter-spacing:-.03em}.big span{font-size:17px;color:var(--ink2)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:0 -16px;padding:0 16px}.chips button{flex:none;height:36px;border-radius:18px;border:1px solid var(--line);background:var(--s1);padding:0 14px;font-size:14px;font-weight:500}.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.slots{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.slots span{height:64px;border-radius:10px;background:var(--s1);display:grid;place-items:center;align-content:center;font-size:24px;font-weight:600;transition:background-color .08s;line-height:1.1}
+.slots span small{font-size:11px;color:var(--ink3);font-weight:400}.slots span.gh{color:var(--ink3)}.slots span.at{box-shadow:inset 0 0 0 2px var(--acc)}.slots span.ok{background:color-mix(in srgb,var(--good) 35%,var(--s1))}.slots span.bad{background:color-mix(in srgb,var(--off) 35%,var(--s1))}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}.grid5 button,.steps button,.steps span{border:0;background:var(--s1);border-radius:12px;padding:6px 2px;display:grid;justify-items:center;font-size:14px}
+.grid5 button.kn,.steps button.kn{box-shadow:inset 0 0 0 2px var(--good)}
+.steps{display:flex;gap:6px;overflow-x:auto}.steps>*{flex:none;width:76px}.steps span span,.steps button span{font-size:11px;color:var(--ink3)}
+.tab6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.tab6 div{background:var(--s1);border-radius:10px;padding:8px 2px;text-align:center}.tab6 span{display:block;font-size:12px;color:var(--ink3)}.tab6 b{font-size:15px}
+.tab6 div:nth-child(1) b,.tab6 div:nth-child(4) b,.tab6 div:nth-child(5) b,.tab6 div:nth-child(6) b{color:var(--acc)}
+.slots4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.slots4 span{height:52px;border-radius:12px;background:var(--s2);display:grid;place-items:center;font-size:24px;font-weight:650}.slots4 .ok{background:color-mix(in srgb,var(--good) 30%,var(--s2))}.slots4 .bad{background:color-mix(in srgb,var(--off) 30%,var(--s2))}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.nums button{height:52px;border:0;border-radius:12px;background:var(--s2);font-size:20px;font-weight:600}
+</style>
+<section id="v-train" class="view">
+  <div class="hd"><h1>Train</h1><span class="small" id="todayN"></span></div>
+  <div class="ready"><p id="readyN"></p><div class="meter" style="margin-top:8px"><span id="readyBar" style="background:var(--acc)"></span></div></div>
+  <div class="list" id="today"></div>
+  <h2 class="sh">Tools</h2>
+  <div class="tools" id="tools"></div>
+  <p class="note">Party-ready means about 10 songs you can sing and play without stopping, in a key that suits your voice. Mark a song Ready in Songs when you can do that.</p>
+</section>
 
 <!-- PLAY -->
 <style>
@@ -74,6 +106,7 @@ input[type=range]{flex:1;accent-color:var(--acc);height:44px}
   <div class="shapes" id="shapes"></div>
   <div class="ctl" id="ctl">
     <div class="row"><span class="lbl">Capo</span><div class="step"><button id="capoM" aria-label="Capo down">−</button><b id="capoV">0</b><button id="capoP" aria-label="Capo up">+</button></div><button class="link" id="capoBest">Easiest shapes</button></div>
+    <div class="row"><span class="lbl">Key</span><div class="step"><button id="keyM" aria-label="Key down">−</button><b id="keyV">0</b><button id="keyP" aria-label="Key up">+</button></div><button class="link" id="fitVoice">Fit my voice</button></div>
     <div class="row"><span class="lbl">Mode</span><div class="seg" id="modeSeg"><button data-m="beat">With beat</button><button data-m="wait">Wait for me</button></div></div>
     <div class="row"><span class="lbl">Speed</span><input type="range" id="speed" min="50" max="100" step="5" aria-label="Speed"><span id="speedV" class="small" style="min-width:76px;text-align:right"></span></div>
   </div>
@@ -123,13 +156,14 @@ body.running .actions{grid-template-columns:1fr}
     <button class="btn pri" id="recordBtn">Record take</button>
   </div>
   <p class="note" id="playNote"></p>
+  <div class="box" id="stageBox" style="margin-top:12px"></div>
 </section>
 
 <!-- SONGS -->
 <style>
 .list{display:grid;gap:8px}
 .item{display:flex;align-items:center;gap:4px;background:var(--s1);border-radius:14px;padding:4px 4px 4px 16px}
-.item>button:first-child{flex:1;text-align:left;border:0;background:none;padding:12px 0;display:grid;gap:2px}
+.item>button:not(.link){flex:1;text-align:left;border:0;background:none;padding:12px 0;display:grid;gap:2px}
 .item b{font-weight:600;font-size:17px}
 .item .small{display:block}
 .item.cur{box-shadow:inset 0 0 0 2px var(--acc)}
@@ -178,6 +212,7 @@ body.running .actions{grid-template-columns:1fr}
 </main>
 
 <nav class="tabs" id="tabs">
+  <a href="#train" data-v="train"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Train</a>
   <a href="#songs" data-v="songs"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Songs</a>
   <a href="#play" data-v="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>Play</a>
   <a href="#tune" data-v="tune"><svg viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>Tune</a>
@@ -243,7 +278,8 @@ const norm=s=>{const p=parse(s);return p?nm(p):s};
 function tp(s,n){const p=parse(s);if(!p)return s;p.root=(p.root+n+120)%12;if(p.bass!=null)p.bass=(p.bass+n+120)%12;return nm(p)}
 function tones(q){const minor=/^m(?!aj)/.test(q);let t=/sus2/.test(q)?[0,2,7]:/sus/.test(q)?[0,5,7]:/dim/.test(q)?[0,3,6]:/aug|\+/.test(q)?[0,4,8]:[0,minor?3:4,7];
  if(/maj7|maj9/.test(q))t.push(11);else if(/7|9|11|13/.test(q))t.push(10);if(/6/.test(q))t.push(9);if(/add9|add2|9/.test(q))t.push(2);return t}
-const SH={C:'x32010',Cadd9:'x32030',C7:'x32310',Cmaj7:'x32000',D:'xx0232',Dm:'xx0231',D7:'xx0212',Dsus2:'xx0230',Dsus4:'xx0233',Dm7:'xx0211',E:'022100',Em:'022000',Em7:'022030',E7:'020100',Esus4:'022200',F:'133211',Fmaj7:'xx3210',G:'320003',G7:'320001',A:'x02220',Am:'x02210',A7:'x02020',Am7:'x02010',Asus2:'x02200',Asus4:'x02230',Bm:'x24432',Bm7:'x20202',B7:'x21202','F#m':'244222','F#m7':'2x2220'};
+const SH={C:'x32010',Cadd9:'x32030',C7:'x32310',Cmaj7:'x32000',D:'xx0232',Dm:'xx0231',D7:'xx0212',Dsus2:'xx0230',Dsus4:'xx0233',Dm7:'xx0211',E:'022100',Em:'022000',Em7:'022030',E7:'020100',Esus4:'022200',F:'133211',Fmaj7:'xx3210',G:'320003',G7:'320001',A:'x02220',Am:'x02210',A7:'x02020',Am7:'x02010',Asus2:'x02200',Asus4:'x02230',Bm:'x24432',Bm7:'x20202',B7:'x21202','F#m':'244222','F#m7':'2x2220','F~s':'xx3211','F~m':'x33211','Bm~s':'xx4432',Gsus4:'330013'};
+const LABEL={'F~s':'Small F','F~m':'F, no low E','Bm~s':'Small Bm'};const lab=n=>LABEL[n]||n,chOf=n=>n.split('~')[0];
 const BARRE=new Set(['F','Bm','F#m']);
 const SWAP={F:'Fmaj7',Bm:'Bm7',B:'B7','F#m':'F#m7'};
 function shapeOf(s){const p=parse(s);if(!p)return s;const b=N[p.root]+p.q;return S.easy&&SWAP[b]?SWAP[b]:b}
@@ -273,15 +309,15 @@ const DEF=[
  {id:'cig',title:'cigarette smoke',artist:'Olivia Rodrigo',bpm:85,bpc:4,playCapo:0,pattern:'D   D U   U D U',text:'Capo 2\n[Intro]\nC Dm F C\n',note:'Only the intro so far. Tap Edit and paste the full chord sheet.'},
  {id:'loop',title:'Four-chord loop',artist:'Warm-up',bpm:70,bpc:4,playCapo:0,pattern:'D   D U   U D U',text:'[Loop]\nG D Em C\n'}];
 let songs=LS.get('songs',null)||DEF;
-const S=Object.assign({speed:80,click:true,loop:true,easy:true,offset:0,mode:'beat',cur:'cig',lastTuned:0},LS.get('s',{}));
+const S=Object.assign({speed:80,click:true,loop:true,easy:true,offset:0,mode:'beat',cur:'cig',lastTuned:0,pairs:{},known:[],range:null,pat:{},done:{day:'',items:[]},ear:{streak:0,best:0}},LS.get('s',{}));
 const save=()=>{LS.set('s',S);LS.set('songs',songs.filter(s=>!s.temp))};
 let temp=null;
 const cur=()=>temp&&S.cur===temp.id?temp:songs.find(s=>s.id===S.cur)||songs[0];
-function seqOf(song){const p=parseSheet(song.text),shift=p.capo-song.playCapo,out=[];
- p.secs.forEach(s=>s.chords.forEach((c,i)=>out.push({sec:s.name,first:i===0,shape:shapeOf(tp(c,shift)),name:tp(c,shift),sound:tp(c,p.capo)})));return out}
+function seqOf(song){const p=parseSheet(song.text),kx=song.key||0,shift=p.capo+kx-song.playCapo,out=[];
+ p.secs.forEach(s=>s.chords.forEach((c,i)=>out.push({sec:s.name,first:i===0,shape:shapeOf(tp(c,shift)),name:tp(c,shift),sound:tp(c,p.capo+kx)})));return out}
 function uniq(seq){const m=new Map();seq.forEach(x=>{if(!m.has(x.name))m.set(x.name,x)});return[...m.values()]}
 function bestCapo(song){const p=parseSheet(song.text);const ch=[...new Set(p.secs.flatMap(s=>s.chords))];let best=0,bs=1e9;
- for(let c=0;c<=7;c++){const sc=ch.reduce((a,x)=>a+diff(tp(x,p.capo-c)),0)+c*.05;if(sc<bs){bs=sc;best=c}}return best}
+ for(let c=0;c<=7;c++){const sc=ch.reduce((a,x)=>a+diff(tp(x,p.capo+(song.key||0)-c)),0)+c*.05;if(sc<bs){bs=sc;best=c}}return best}
 
 /* ---------- audio ---------- */
 let ctx=null;
@@ -345,10 +381,14 @@ function buildReport(an,a){const bar=a.bpc*a.beatDur,K=Math.floor((a.endT-.7-a.t
  const peaks=tm.map(x=>x.peak),pm=peaks.reduce((s,p)=>s+p,0)/(peaks.length||1),cv=peaks.length?Math.sqrt(peaks.reduce((s,p)=>s+(p-pm)**2,0)/peaks.length)/(pm||1):0;
  const clipStrums=an.onsets.filter(o=>o.peak>.98).length;
  const chg=ch.filter(c=>c.k>0),bad=chg.filter(c=>c.late||c.gap),checked=ch.filter(c=>c.ok!==null),wrong=checked.filter(c=>!c.ok);
+ const ons=an.onsets.map(o=>o.t).filter(t=>t>=a.t0-.25*a.beatDur&&t<=a.endT),lim=Math.max(2*a.beatDur,1.1);let stops=0,pv=a.t0;for(const t of ons){if(t-pv>lim)stops++;pv=t}if(n&&a.endT-.9-pv>lim)stops++;
+ const gv=[],gc=[];for(let k=0;k<=K;k++){const sec=a.seq[k%a.seq.length].sec||'',tb=a.t0+k*bar,m=an.envMean(tb,tb+bar);if(/^chorus/i.test(sec))gc.push(m);else if(/^verse/i.test(sec))gv.push(m)}
+ const avg=x=>x.reduce((p,q)=>p+q,0)/x.length,feel=gv.length&&gc.length&&avg(gv)>0?avg(gc)/avg(gv):null;
  const pairs={};bad.forEach(c=>{const p=c.from+' → '+c.to;pairs[p]=(pairs[p]||0)+1});const worst=Object.entries(pairs).sort((x,y)=>y[1]-x[1])[0];
  let main;
  if(!n)main={id:'none',title:'Not enough playing to judge',body:'The app heard very few strums. Check the mic is close enough and the song has started.'};
  else if(clipStrums>=3||an.clips>400)main={id:'clip',title:'Too loud for the mic',body:`${clipStrums} strums hit the mic's limit, which you hear back as a harsh crackle. Strum a bit lighter, or put the phone about an arm's length away, pointed where the neck meets the body.`};
+ else if(stops>=2)main={id:'stops',title:`You stopped ${stops} times`,body:"At a party nobody notices a wrong chord, but everyone notices silence. If you lose a chord, keep your hand strumming, even on muted strings, and come back in on the next one. Run it again slower and make not stopping the only goal."};
  else if(chg.length>=3&&bad.length/chg.length>=.3)main={id:'chg',title:'Gaps at your chord changes',body:`${bad.length} of ${chg.length} changes went quiet or came in late${worst?`, mostly ${worst[0]}`:''}. Keep your strumming hand moving through the change. On the last strum before it, let go early and hit the open strings. That small open-string sound reads as part of the song, a silence doesn't.`,pair:worst?worst[0].split(' → '):null};
  else if(onTime<.6&&Math.abs(mean)>22)main={id:mean<0?'rush':'drag',title:mean<0?"You're rushing":"You're dragging",body:`Your strums land about ${Math.round(Math.abs(mean))} ms ${mean<0?'before':'after'} the beat on average. Slow the song to 80% and lock onto the light or the click until most dots sit in the middle.`};
  else if(onTime<.6)main={id:'wobble',title:'Timing wobbles',body:`Only ${Math.round(onTime*100)}% of strums landed on the beat, and they scatter both ways. Practise at 80% with the click and keep your arm swinging down and up even when you don't hit the strings.`};
@@ -356,7 +396,7 @@ function buildReport(an,a){const bar=a.bpc*a.beatDur,K=Math.floor((a.endT-.7-a.t
  else if(cv>.55)main={id:'even',title:'Uneven strumming',body:'Some strums are much louder than others, which makes a recording sound bumpy. Keep your wrist loose and aim for the same strength on every down strum.'};
  else main={id:'clean',title:'Clean take',body:'Nothing big stands out. Try the next speed up, or record again and listen for the feel.'};
  const marks=ch.filter(c=>c.k>0&&(c.late||c.gap||c.ok===false)).map(c=>({t:c.t-(a.recT0??0),bar:c.k+1,label:`${c.from} → ${c.to}`,why:[c.gap&&'went quiet before',c.late&&!c.gap&&'late',c.ok===false&&`heard ${c.heard}`].filter(Boolean).join(', ')}));
- return{main,onTime,mean,sd,devs:devs.slice(0,400),cv,clipStrums,changes:chg.length,clean:chg.length-bad.length,checked:checked.length,wrong:wrong.length,marks,dur:a.endT-(a.recT0??0),bars:K+1,dropped:a.dropped||0}}
+ return{main,stops,feel,onTime,mean,sd,devs:devs.slice(0,400),cv,clipStrums,changes:chg.length,clean:chg.length-bad.length,checked:checked.length,wrong:wrong.length,marks,dur:a.endT-(a.recT0??0),bars:K+1,dropped:a.dropped||0}}
 
 /* ---------- session ---------- */
 const R={on:false};
@@ -381,7 +421,7 @@ async function start(kind){
  $('#actions').innerHTML=`<button class="btn ${kind==='take'?'pri':''}" id="stopBtn">${kind==='take'?'Stop and get report':'Stop'}</button>`;$('#stopBtn').onclick=()=>stop(false);
  $('#playNote').textContent=kind==='take'?'Recording. The light keeps time so no click ends up in your recording.':kind==='calib'?'Clap on each click. Stay close to the phone.':'';
  loop()}
-function onOnset(o){if(R.mode==='wait')return;const bp=(o.t-R.t0)/R.beatDur;if(bp<-.25||o.t>R.endT)return;const g=Math.round(bp*2)/2,dev=(bp-g)*R.beatDur*1000;
+function onOnset(o){R.lastOn=o.t;if(R.mode==='wait')return;const bp=(o.t-R.t0)/R.beatDur;if(bp<-.25||o.t>R.endT)return;const g=Math.round(bp*2)/2,dev=(bp-g)*R.beatDur*1000;
  const d=document.createElement('u');d.style.left=`${50+Math.max(-46,Math.min(46,dev/150*46))}%`;if(Math.abs(dev)>40)d.className='off';const box=$('#dots');box.append(d);while(box.children.length>10)box.firstChild.remove();[...box.children].forEach((x,i,a)=>x.style.opacity=(.25+.75*(i+1)/a.length).toFixed(2))}
 function loop(){raf=requestAnimationFrame(loop);const now=ctx.currentTime,an=R.an,L=R.seq.length;
  const lv=$('#lvl');lv.style.width=Math.min(100,an.level*100)+'%';lv.classList.toggle('hot',an.level>.9);
@@ -391,6 +431,7 @@ function loop(){raf=requestAnimationFrame(loop);const now=ctx.currentTime,an=R.a
  const k=Math.floor(bp/R.bpc);if(now>R.endT)return stop(false);
  if(R.endT===Infinity||k<L){setChord(null,R.seq[k%L],false,R.seq[(k+1)%L],k)}
  beats(Math.floor(bp)%R.bpc);
+ if(R.kind!=='calib'&&bp>1&&now-(R.lastOn||R.t0)>1.6*R.beatDur){const v=$('#verdict');v.className='verdict off';v.textContent=`Keep strumming · next ${R.seq[(k+1)%L].shape}`}
  const kk=Math.floor((now-.7-R.t0)/(R.bpc*R.beatDur));
  if(kk>R.lastK&&kk>=0&&R.kind!=='calib'){R.lastK=kk;const c=evalChange(an,R,kk);verdict(c)}}
 function waitLoop(now){const L=R.seq.length,cur=R.seq[R.idx%L],nx=R.seq[(R.idx+1)%L];setChord(null,cur,false,nx,R.idx);beats(-1);
@@ -413,6 +454,7 @@ async function stop(silent){if(!R.on)return;R.on=false;cancelAnimationFrame(raf)
  if(silent)return;
  if(R.mode==='wait'){toast(`${R.idx} chord changes in this run`);return}
  if(now<R.t0+R.bpc*R.beatDur){if(R.rec&&R.rec.state!=='inactive')R.rec.stop();return}
+ if(R.kind!=='calib'&&R.mode==='beat'&&(now-R.t0)/(R.bpc*R.beatDur)>=Math.min(R.seq.length*.5,8)){const sg=songs.find(x=>x.id===R.song.id);if(sg){sg.lastPlayed=Date.now();save()}markDone('song')}
  const rep=buildReport(an,R);
  if(R.kind==='take'&&R.rec){await new Promise(r=>{R.rec.onstop=r;R.rec.stop()});const blob=new Blob(R.chunks,{type:R.rec.mimeType||'audio/webm'});
   const take={id:Date.now(),date:Date.now(),song:R.song.title,songId:R.song.id,speed:S.speed,rep,blob};await addTake(take);showReport(take)}
@@ -433,10 +475,12 @@ async function showReport(take){const r=take.rep,pct=Math.round(r.onTime*100);
  const delta=prev?Math.round(r.onTime*100-prev.rep.onTime*100):null;
  if(audioURL)URL.revokeObjectURL(audioURL);audioURL=take.blob?URL.createObjectURL(take.blob):null;
  const dur=Math.max(1,r.dur);
- const drill={chg:r.main.pair?`Drill ${r.main.pair[0]} → ${r.main.pair[1]} at 70%`:'Practise slower at 70%',rush:'Practise at 80% with click',drag:'Practise at 80% with click',wobble:'Practise at 80% with click',chord:'Open the tuner',clip:'Practise and watch the level bar',even:'Practise at 80% with click'}[r.main.id];
+ const drill={stops:'Run it again at 70%',chg:r.main.pair?`Drill ${r.main.pair[0]} → ${r.main.pair[1]} at 70%`:'Practise slower at 70%',rush:'Practise at 80% with click',drag:'Practise at 80% with click',wobble:'Practise at 80% with click',chord:'Open the tuner',clip:'Practise and watch the level bar',even:'Practise at 80% with click'}[r.main.id];
  sheet(`<div class="grab"></div><div class="ph"><span class="small">${esc(take.song)}${take.practice?' · practice':''}${take.date?' · '+new Date(take.date).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}):''}</span><button class="icon" data-close aria-label="Close"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
  <h2 class="rt">${esc(r.main.title)}</h2><p>${esc(r.main.body)}</p>
- <div class="figs"><div><span>On the beat</span><b>${pct}%</b>${delta!==null?`<em>${delta>=0?'+':''}${delta} vs last take</em>`:'<em>of strums</em>'}</div><div><span>Clean changes</span><b>${r.clean}/${r.changes}</b><em>chord switches</em></div><div><span>Mic clipping</span><b>${r.clipStrums}</b><em>strums too loud</em></div></div>
+ <div class="figs"><div><span>On the beat</span><b>${pct}%</b>${delta!==null?`<em>${delta>=0?'+':''}${delta} vs last take</em>`:'<em>of strums</em>'}</div><div><span>Clean changes</span><b>${r.clean}/${r.changes}</b><em>chord switches</em></div><div><span>Stops</span><b>${r.stops??'–'}</b><em>times it went silent</em></div></div>
+ ${r.clipStrums&&r.main.id!=='clip'?`<p class="small" style="margin:-4px 0 12px">${r.clipStrums} strums were loud enough to crackle on the mic.</p>`:''}
+ ${r.feel!=null?`<div class="box"><h3>Feel</h3><p class="small">${r.feel<1.12?'Your chorus is about as loud as your verse. Play the verse lighter and let the chorus open up with bigger, fuller strums. That contrast is a lot of what makes a cover sound musical.':`Your chorus is ${Math.round((r.feel-1)*100)}% louder than your verse. That lift is what makes a cover feel alive.`}</p></div>`:''}
  ${audioURL?`<div class="box"><h3>Listen back</h3><audio id="aud" controls preload="metadata" src="${audioURL}"></audio>
   ${r.marks.length?`<div class="tl" id="tl">${r.marks.map((m,i)=>`<button data-m="${i}" style="left:${Math.min(98,Math.max(2,m.t/dur*100)).toFixed(1)}%" aria-label="Play bar ${m.bar}"></button>`).join('')}</div><p class="small" style="margin-top:6px">Each mark is a rough change. Tap one to hear it.</p>`:''}</div>`:''}
  <div class="box"><h3>Where your strums land</h3><div class="sdots"><span class="mid"></span>${r.devs.map(d=>`<i class="${Math.abs(d)>40?'off':''}" style="left:${(50+Math.max(-48,Math.min(48,d/150*48))).toFixed(1)}%;top:${(20+Math.random()*60).toFixed(0)}%"></i>`).join('')}</div>
@@ -450,7 +494,7 @@ async function showReport(take){const r=take.rep,pct=Math.round(r.onTime*100);
 function runDrill(m,take){const base=songs.find(s=>s.id===take.songId)||cur();
  if(m.id==='chord'){location.hash='tune';return}
  if(m.id==='chg'&&m.pair){temp={id:'_drill',temp:true,title:`${m.pair[0]} → ${m.pair[1]} drill`,artist:'Drill',bpm:base.bpm,bpc:4,playCapo:0,pattern:base.pattern,text:`Capo ${base.playCapo}\n[Drill]\n${m.pair[0]} ${m.pair[1]}\n`};temp.playCapo=base.playCapo;S.cur='_drill';S.speed=70}
- else S.speed=m.id==='clip'?S.speed:80;
+ else S.speed=m.id==='clip'?S.speed:m.id==='stops'?70:80;
  S.mode='beat';S.loop=true;if(m.id!=='clip')S.click=true;save();location.hash='play';renderPlay();toast(m.id==='clip'?'Keep the bar under the stage out of the red':'Press Practise when ready')}
 
 /* ---------- upload analysis ---------- */
@@ -467,8 +511,8 @@ $('#upload').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!
 /* ---------- tuner ---------- */
 const STR=[['E',40],['A',45],['D',50],['G',55],['B',59],['E',64]];
 const T={on:false,hist:[],hold:0,done:new Set(),raf:0,fr:0};
-function acf(b,sr){const n=b.length;let rms=0;for(let i=0;i<n;i++)rms+=b[i]*b[i];if(Math.sqrt(rms/n)<.008)return-1;
- const maxLag=Math.min(n>>1,Math.floor(sr/60)),minLag=Math.floor(sr/400),c=new Float32Array(maxLag+2);
+function acf(b,sr,maxF=400){const n=b.length;let rms=0;for(let i=0;i<n;i++)rms+=b[i]*b[i];if(Math.sqrt(rms/n)<.008)return-1;
+ const maxLag=Math.min(n>>1,Math.floor(sr/60)),minLag=Math.floor(sr/maxF),c=new Float32Array(maxLag+2);
  for(let l=minLag-1;l<=maxLag+1;l++){let s=0;for(let i=0;i<n-l;i++)s+=b[i]*b[i+l];c[l]=s/(n-l)}
  let l=minLag;while(l<maxLag&&c[l]>c[l+1])l++;let mx=-1,mp=-1;for(;l<=maxLag;l++)if(c[l]>mx){mx=c[l];mp=l}
  if(mp<=minLag||mp>=maxLag)return-1;const a=(c[mp-1]+c[mp+1]-2*c[mp])/2,bb=(c[mp+1]-c[mp-1])/2;return sr/(a?mp-bb/(2*a):mp)}
@@ -486,12 +530,13 @@ $('#tuneBtn').onclick=tuneToggle;
 
 /* ---------- sheet ---------- */
 function sheet(h){$('#panel').innerHTML=h;$('#sheet').classList.add('on');$('#panel').querySelectorAll('[data-close]').forEach(b=>b.onclick=closeSheet)}
-function closeSheet(){$('#sheet').classList.remove('on');const a=$('#aud');if(a)a.pause()}
+function closeSheet(){$('#sheet').classList.remove('on');if(sheetStop){const f=sheetStop;sheetStop=null;f()}const a=$('#aud');if(a)a.pause()}
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 
 /* ---------- songs ---------- */
-function renderSongs(){$('#songList').innerHTML=songs.map(s=>{const sq=seqOf(s),u=uniq(sq).map(x=>x.shape);return`<div class="item ${s.id===S.cur?'cur':''}"><button data-pick="${esc(s.id)}"><b>${esc(s.title)}</b><span class="small">${esc(s.artist||'')}${s.artist?' · ':''}${u.length?esc(u.join(' ')):'no chords yet'} · ${s.bpm} bpm${s.playCapo?` · capo ${s.playCapo}`:''}</span></button><button class="link" data-edit="${esc(s.id)}">Edit</button></div>`}).join('');
+function renderSongs(){const kn=new Set(S.known),row=s=>{const sq=seqOf(s),u=uniq(sq).map(x=>x.shape),need=kn.size?u.filter(c=>!kn.has(c)):[];return`<div class="item ${s.id===S.cur?'cur':''}"><button data-pick="${esc(s.id)}"><b>${esc(s.title)}</b><span class="small">${esc(s.artist||'')}${s.artist?' · ':''}${u.length?esc(u.join(' ')):'no chords yet'} · ${s.bpm} bpm${s.playCapo?` · capo ${s.playCapo}`:''}${need.length?` · needs ${esc(need.map(lab).join(', '))}`:''}</span></button><button class="link" data-edit="${esc(s.id)}">Edit</button></div>`};
+ $('#songList').innerHTML=STATUS.slice().reverse().map(([k,l])=>{const g=songs.filter(s=>(s.status||'learning')===k);return g.length?`<h2 class="sh" style="margin-top:8px">${l}</h2>`+g.map(row).join(''):''}).join('');
  document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{S.cur=b.dataset.pick;temp=null;save();location.hash='play'});
  document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editSong(songs.find(s=>s.id===b.dataset.edit)))}
 function editSong(s){const isNew=!s;s=s||{id:'s'+Date.now(),title:'',artist:'',bpm:90,bpc:4,playCapo:0,pattern:'D   D U   U D U',text:''};let taps=[];
@@ -500,14 +545,15 @@ function editSong(s){const isNew=!s;s=s||{id:'s'+Date.now(),title:'',artist:'',b
  <label class="f"><span>Artist</span><input id="eA" value="${esc(s.artist)}" autocomplete="off"></label>
  <div class="f"><span>Tempo</span><div class="row"><input id="eB" type="number" inputmode="numeric" min="40" max="220" value="${s.bpm}" style="width:96px"><button class="btn" id="tap" type="button" style="flex:1">Tap along to set</button></div></div>
  <div class="f"><span>Each chord lasts</span><div class="seg" id="eC">${[2,4,8].map(n=>`<button type="button" data-n="${n}" class="${s.bpc===n?'on':''}">${n} beats</button>`).join('')}</div></div>
+ <div class="f"><span>Status</span><div class="seg" id="eS">${STATUS.map(([k,l])=>`<button type="button" data-s="${k}" class="${(s.status||'learning')===k?'on':''}">${l}</button>`).join('')}</div></div>
  <label class="f"><span>Strum pattern</span><input id="eP" value="${esc(s.pattern)}" autocomplete="off"></label>
  <label class="f"><span>Chord sheet</span><textarea id="eX" placeholder="Paste the chord sheet here, lyrics and all">${esc(s.text)}</textarea></label>
  <p class="small" id="eInfo" style="margin:-6px 0 14px"></p>
  <button class="btn pri" id="eSave" style="width:100%">Save</button>${isNew?'':`<button class="btn" id="eDel" style="width:100%;margin-top:8px">Delete song</button>`}`);
  const info=()=>{const p=parseSheet($('#eX').value);$('#eInfo').textContent=p.secs.length?`Found ${p.secs.map(x=>`${x.name} (${x.chords.length})`).join(', ')}${p.capo?` · capo ${p.capo}`:''}`:'No chords found yet'};info();$('#eX').oninput=info;
- let bpc=s.bpc;$('#eC').onclick=e=>{const b=e.target.closest('button');if(!b)return;bpc=+b.dataset.n;$('#eC').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
+ let bpc=s.bpc,status=s.status||'learning';$('#eS').onclick=e=>{const b=e.target.closest('button');if(!b)return;status=b.dataset.s;$('#eS').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};$('#eC').onclick=e=>{const b=e.target.closest('button');if(!b)return;bpc=+b.dataset.n;$('#eC').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
  $('#tap').onclick=()=>{const t=performance.now();if(taps.length&&t-taps[taps.length-1]>2000)taps=[];taps.push(t);if(taps.length>6)taps.shift();if(taps.length>2){const iv=(taps[taps.length-1]-taps[0])/(taps.length-1);$('#eB').value=Math.round(60000/iv)}$('#tap').textContent=taps.length>2?'Keep tapping':'Tap along to set'};
- $('#eSave').onclick=()=>{const p=parseSheet($('#eX').value);Object.assign(s,{title:$('#eT').value.trim()||'Untitled',artist:$('#eA').value.trim(),bpm:Math.max(40,Math.min(220,+$('#eB').value||90)),bpc,pattern:$('#eP').value,text:$('#eX').value,note:''});
+ $('#eSave').onclick=()=>{const p=parseSheet($('#eX').value);Object.assign(s,{title:$('#eT').value.trim()||'Untitled',artist:$('#eA').value.trim(),bpm:Math.max(40,Math.min(220,+$('#eB').value||90)),bpc,pattern:$('#eP').value,text:$('#eX').value,note:'',status});
   if(isNew){s.playCapo=p.capo;s.playCapo=bestCapo(s);songs.push(s)}S.cur=s.id;temp=null;save();closeSheet();renderSongs();renderPlay();toast(isNew&&s.playCapo!==p.capo?`Set capo ${s.playCapo} for easier shapes`:'Saved')};
  const del=$('#eDel');if(del)del.onclick=()=>{if(!del.dataset.sure){del.dataset.sure=1;del.textContent='Tap again to delete';return}songs=songs.filter(x=>x.id!==s.id);if(!songs.length)songs=DEF.slice();S.cur=songs[0].id;save();closeSheet();renderSongs();renderPlay()}}
 $('#addSong').onclick=()=>editSong(null);
@@ -516,7 +562,9 @@ $('#addSong').onclick=()=>editSong(null);
 function renderPlay(){const s=cur(),seq=seqOf(s),u=uniq(seq);
  $('#songSel').innerHTML=(temp?[temp]:[]).concat(songs).map(x=>`<option value="${esc(x.id)}" ${x.id===s.id?'selected':''}>${esc(x.title)}</option>`).join('');
  $('#shapes').innerHTML=u.map(x=>`<figure>${dia(x.shape,68)}<figcaption>${esc(x.shape)}${x.shape!==x.name?`<span class="sw">for ${esc(x.name)}</span>`:''}</figcaption></figure>`).join('')||'<p class="small">No chords yet. Edit the song and paste a chord sheet.</p>';
- $('#capoV').textContent=s.playCapo;$('#modeSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mode));
+ $('#capoV').textContent=s.playCapo;const kx=s.key||0;$('#keyV').textContent=kx>0?'+'+kx:kx<0?'−'+(-kx):'0';
+ const sg=s.stage||0;$('#stageBox').innerHTML=s.temp?'':`<h3>Singing stage ${sg+1} of 4 · ${STAGES[sg][0]}</h3><p class="small">${STAGES[sg][1]}</p><div class="row" style="margin-top:8px"><button class="btn" id="stPrev" style="height:40px" ${sg?'':'disabled'}>Back</button><button class="btn" id="stNext" style="height:40px;flex:1">${sg<3?`Next: ${STAGES[sg+1][0]}`:'Mark song Ready'}</button></div>`;
+ if(!s.temp){$('#stPrev').onclick=()=>{s.stage=Math.max(0,sg-1);save();renderPlay()};$('#stNext').onclick=()=>{if(sg<3)s.stage=sg+1;else{s.status='ready';toast('Marked Ready. It will come back for review now and then')}save();renderPlay()}}$('#modeSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mode));
  $('#speed').value=S.speed;$('#speedV').textContent=`${S.speed}% · ${Math.round(s.bpm*S.speed/100)} bpm`;
  $('#pattern').textContent=S.mode==='beat'?(s.pattern||''):'Play each chord. The app moves on when it hears the next one.';
  if(!R.on){R.bpc=s.bpc;$('#cName').dataset.k='';if(seq.length){$('#cName').className='cname';$('#cName').innerHTML=esc(seq[0].shape)+(seq[0].shape!==seq[0].name?`<small>for ${esc(seq[0].name)}</small>`:'');$('#cDia').innerHTML=dia(seq[0].shape,96);$('#nName').textContent=seq[1]?.shape||'–';$('#pos').textContent=seq[0].sec}else{$('#cName').textContent='–';$('#cDia').innerHTML='';$('#nName').textContent='–'}
@@ -527,6 +575,8 @@ function preTake(){const ago=S.lastTuned?(Date.now()-S.lastTuned)/6e4:Infinity;i
  $('#recordBtn').dataset.sure=1;$('#recordBtn').textContent='Record anyway';$('#playNote').innerHTML=`Not tuned in the last 30 minutes. <a href="#tune" style="color:var(--acc)">Tune first</a>, or tap Record anyway.`}
 $('#songSel').onchange=e=>{S.cur=e.target.value;if(temp&&S.cur!==temp.id)temp=null;save();renderPlay()};
 const capo=d=>{const s=cur();s.playCapo=Math.max(0,Math.min(9,s.playCapo+d));save();renderPlay()};
+const keyStep=d=>{const s=cur();s.key=Math.max(-7,Math.min(7,(s.key||0)+d));s.playCapo=bestCapo(s);save();renderPlay()};
+$('#keyM').onclick=()=>keyStep(-1);$('#keyP').onclick=()=>keyStep(1);$('#fitVoice').onclick=()=>openVoice();
 $('#capoM').onclick=()=>capo(-1);$('#capoP').onclick=()=>capo(1);
 $('#capoBest').onclick=()=>{const s=cur(),b=bestCapo(s);s.playCapo=b;save();renderPlay();toast(b?`Capo ${b} gives the easiest shapes`:'No capo needed for the easiest shapes')};
 $('#modeSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;save();renderPlay()};
@@ -543,11 +593,179 @@ $('#gear').onclick=()=>{sheet(`<div class="grab"></div><div class="ph"><h2>Optio
 async function renderTakes(){const t=await allTakes();$('#takeList').innerHTML=t.length?t.map(x=>`<div class="item"><button data-take="${x.id}"><b>${esc(x.song)}</b><span class="small">${new Date(x.date).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})} · ${Math.round(x.rep.onTime*100)}% on the beat · ${esc(x.rep.main.title)}</span></button></div>`).join(''):'<p class="small">No takes yet. Record one from Play and the report lands here.</p>';
  document.querySelectorAll('[data-take]').forEach(b=>b.onclick=()=>showReport(t.find(x=>x.id===+b.dataset.take)))}
 
+/* ---------- shared helpers for training tools ---------- */
+const dayKey=()=>new Date().toDateString();
+function markDone(id){if(S.done.day!==dayKey())S.done={day:dayKey(),items:[]};if(!S.done.items.includes(id))S.done.items.push(id);save()}
+const isDone=id=>S.done.day===dayKey()&&S.done.items.includes(id);
+const nn=m=>{const r=Math.round(m);return N[((r%12)+12)%12]+(Math.floor(r/12)-1)};
+let sheetStop=null;
+const freeMic=()=>{if(!R.on&&!T.on)mic.stop()};
+function schedClicks(c,t0,bd,end){let nx=t0-4*bd;return setInterval(()=>{while(nx<c.currentTime+.12){const b=Math.round((nx-t0)/bd);if(nx<end)click(nx,((b%4)+4)%4===0);nx+=bd}},25)}
+const STAGES=[['Strum only','Get the chords and strumming steady without singing.'],['Speak the lyrics','Strum and speak the words in rhythm. Your hands learn to keep going on their own.'],['Hum the melody','Hum along while you strum. Same coordination as singing, less pressure.'],['Sing it','Sing and play. If you lose a chord, keep strumming and catch the next one.']];
+const STATUS=[['learning','Learning'],['almost','Almost'],['ready','Ready']];
+
+/* ---------- 1. one-minute changes ---------- */
+const CORE=['G','C','D','Em','Am','A','E','Dm','Fmaj7','B7'];
+const CORE_PAIRS=['C|G','D|G','Em|G','C|D','Am|C','A|D','D|Em','Am|Em','A|E','C|Fmaj7'];
+function songPairs(){const m=new Map();songs.forEach(s=>{const q=seqOf(s);for(let i=1;i<q.length;i++){const a=q[i-1].shape,b=q[i].shape;if(a!==b){const k=[a,b].sort().join('|');m.set(k,(m.get(k)||0)+1)}}});return m}
+function weakest(){const sp=songPairs(),c=[...sp.keys(),...CORE_PAIRS.filter(k=>!sp.has(k))];let best=c[0],bs=1e9;c.forEach((k,i)=>{const st=S.pairs[k],sc=st?st.best-(sp.has(k)?5:0):-1000+i;if(sc<bs){bs=sc;best=k}});return best.split('|')}
+function chordOpts(sel){const set=new Set([...CORE,...Object.keys(SH)]);songs.forEach(s=>seqOf(s).forEach(x=>SH[x.shape]&&set.add(x.shape)));return[...set].map(n=>`<option value="${esc(n)}" ${n===sel?'selected':''}>${esc(lab(n))}</option>`).join('')}
+function openChanges(a,b){if(!a)[a,b]=weakest();let st=null;
+ const draw=()=>{const k=[a,b].sort().join('|'),p=S.pairs[k];$('#cgHist').textContent=p?`Best ${p.best} · last ${p.hist.slice(-5).join(', ')}`:'First try on this pair';$('#cgA').innerHTML=dia(a,64);$('#cgB').innerHTML=dia(b,64)};
+ sheet(`<div class="grab"></div><div class="ph"><h2>One-minute changes</h2><button class="link" data-close>Done</button></div>
+ <p class="small">Switch between the two chords as many times as you can in 60 seconds. One strum per chord is enough. The app counts each switch it hears, and you can fix the count with the buttons.</p>
+ <div class="two" style="margin:12px 0"><label class="f" style="margin:0"><select id="cgSa" class="sel">${chordOpts(a)}</select><span id="cgA" style="text-align:center"></span></label><label class="f" style="margin:0"><select id="cgSb" class="sel">${chordOpts(b)}</select><span id="cgB" style="text-align:center"></span></label></div>
+ <div class="big"><b id="cgN">0</b><span id="cgT">60 s</span></div><div class="meter" style="margin:8px 0 4px"><span id="cgBar" style="background:var(--acc)"></span></div>
+ <p class="small" id="cgHeard" style="min-height:21px"></p>
+ <div class="two" style="margin:8px 0"><button class="btn" id="cgMinus">−1</button><button class="btn" id="cgPlus">+1</button></div>
+ <button class="btn pri" style="width:100%" id="cgGo">Start</button><p class="small" id="cgHist" style="margin-top:10px"></p><p class="small">Capo off for drills.</p>`);
+ draw();$('#cgSa').onchange=e=>{a=e.target.value;draw()};$('#cgSb').onchange=e=>{b=e.target.value;draw()};
+ $('#cgPlus').onclick=()=>{if(st){st.cnt++;$('#cgN').textContent=st.cnt}};$('#cgMinus').onclick=()=>{if(st&&st.cnt>0){st.cnt--;$('#cgN').textContent=st.cnt}};
+ const end=(save1)=>{if(!st)return;cancelAnimationFrame(st.raf);mic.subs.delete(st.sub);freeMic();const n=st.cnt;st=null;sheetStop=null;$('#cgGo').textContent='Start again';
+  if(save1){const k=[a,b].sort().join('|'),p=S.pairs[k]||{best:0,hist:[]};const pb=n>p.best;p.best=Math.max(p.best,n);p.hist=[...p.hist,n].slice(-10);S.pairs[k]=p;markDone('chg');save();draw();$('#cgHeard').textContent=pb?`New best: ${n} changes`:`${n} changes. ${n>=30?'That pair is party-ready.':'Aim for 30 and this change stops holding you back.'}`}};
+ $('#cgGo').onclick=async()=>{if(st)return end(false);if(!await mic.start(false))return;const c=ctx,an=new An(c.sampleRate),ta=tmpl(chOf(a)),tb=tmpl(chOf(b));
+  st={cnt:0,cur:null,cand:null,since:0,t0:c.currentTime+3,an,sub:(d,t)=>an.feed(d,t)};st.end=st.t0+60;mic.subs.add(st.sub);$('#cgGo').textContent='Stop';$('#cgN').textContent='0';sheetStop=()=>end(false);
+  const lp=()=>{if(!st)return;st.raf=requestAnimationFrame(lp);const now=c.currentTime;
+   if(now<st.t0){$('#cgT').textContent=`Start on ${lab(a)} in ${Math.ceil(st.t0-now)}`;return}
+   if(now>st.end)return end(true);$('#cgT').textContent=`${Math.ceil(st.end-now)} s`;$('#cgBar').style.width=((now-st.t0)/60*100)+'%';
+   const v=an.chromaMean(now-.2,now);if(!v)return;const sa=cos(v,ta),sb=cos(v,tb),d=sa>sb+.03&&sa>.6?'a':sb>sa+.03&&sb>.6?'b':null;
+   $('#cgHeard').textContent=d?`Hearing ${lab(d==='a'?a:b)}`:'';
+   if(d&&d!==st.cur){if(st.cand!==d){st.cand=d;st.since=now}else if(now-st.since>.15){if(st.cur)st.cnt++;st.cur=d;st.cand=null;$('#cgN').textContent=st.cnt}}else if(d===st.cur)st.cand=null};lp()}}
+
+/* ---------- 2. rhythm drills: strumming and picking ---------- */
+const PATS=[
+ {n:'Steady downs',p:'D.D.D.D.',use:'Week one. Slow songs and getting changes clean.'},
+ {n:'Down-ups',p:'DUDUDUDU',use:'Upbeat songs. Builds the steady swinging hand everything else needs.'},
+ {n:'Campfire',p:'D.DU.UDU',use:'The one pattern that fits most pop and acoustic songs.'},
+ {n:'Slow ballad',p:'D...DUDU',use:'Ballads and quiet verses.'},
+ {n:'Push',p:'D.DU.UD.',use:'Gives a chorus drive.'},
+ {n:'Island',p:'D.DUDUDU',use:'Light, bouncy songs.'},
+ {n:'Palm-muted downs',p:'DDDDDDDD',pm:1,use:'Rest the edge of your strumming hand on the strings right by the bridge and strum. Chunky and tight, great for verses before a big chorus.'}];
+const PICKS=[
+ {n:'Thumb and three fingers',p:'T321T321',use:'Thumb on the chord\'s bass string, then fingers pluck strings 3, 2, 1.'},
+ {n:'Up and back',p:'T3212321',use:'A rolling pattern for slow songs.'},
+ {n:'Alternating thumb',p:'T3T2T3T2',use:'Thumb swaps between the bass string and the next one up, fingers fill in. The start of Travis picking.'}];
+function bassString(shape){const s=SH[shape];if(!s)return 6;const i=[...s].findIndex(c=>c!=='x');return 6-i}
+function openRhythm(kind,item){const list=kind==='pick'?PICKS:PATS;item=item||list[0];let bpm=kind==='pick'?70:80,chord='G',st=null;
+ const cells=()=>[...item.p].map((ch,i)=>{const lbl=kind==='pick'?(ch==='T'?bassString(chord):ch):ch==='D'?'↓':ch==='U'?'↑':'·';return`<span class="${ch==='.'?'gh':''}" data-i="${i}">${lbl}<small>${['1','&','2','&','3','&','4','&'][i]}</small></span>`}).join('');
+ const draw=()=>{$('#rhC').innerHTML=list.map(x=>`<button class="${x===item?'on':''}">${esc(x.n)}</button>`).join('');$('#rhC').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(st)return;item=list[i];draw()});
+  $('#rhS').innerHTML=cells();$('#rhU').textContent=item.use+(kind==='strum'?' Dots are ghost strums: your hand still moves but misses the strings.':'');const ps=S.pat[item.n];$('#rhBest').textContent=ps?`Best ${ps}% on time`:'';$('#rhD').innerHTML=dia(chord,64);$('#rhBpm').textContent=bpm+' bpm'};
+ sheet(`<div class="grab"></div><div class="ph"><h2>${kind==='pick'?'Fingerpicking':'Strum patterns'}</h2><button class="link" data-close>Done</button></div>
+ <div class="chips" id="rhC"></div><p class="small" id="rhU" style="margin:8px 0 12px"></p>
+ <div class="slots" id="rhS"></div>
+ <div class="row" style="margin:12px 0"><span class="lbl">Chord</span><select id="rhCh" class="sel" style="flex:1">${chordOpts(chord)}</select><span id="rhD"></span></div>
+ <div class="row"><span class="lbl">Tempo</span><input type="range" id="rhT" min="50" max="120" step="5" value="${bpm}"><span class="small" id="rhBpm" style="min-width:60px;text-align:right"></span></div>
+ <p class="verdict" id="rhV" style="margin:8px 0;min-height:22px"></p>
+ <button class="btn pri" style="width:100%" id="rhGo">Start a minute</button><p class="small" id="rhBest" style="margin-top:8px"></p>`);
+ draw();$('#rhCh').onchange=e=>{chord=e.target.value;draw()};$('#rhT').oninput=e=>{bpm=+e.target.value;$('#rhBpm').textContent=bpm+' bpm'};
+ const end=(fin)=>{if(!st)return;cancelAnimationFrame(st.raf);clearInterval(st.ck);mic.subs.delete(st.sub);freeMic();const x=st;st=null;sheetStop=null;$('#rhGo').textContent='Start a minute';
+  if(fin&&x.n){const pct=Math.round(x.good/x.n*100);S.pat[item.n]=Math.max(S.pat[item.n]||0,pct);markDone('strum');save();$('#rhBest').textContent=`Best ${S.pat[item.n]}% on time`;
+   $('#rhV').className='verdict';$('#rhV').textContent=`${pct}% on time${kind==='strum'?` · ${x.ghost} ghost strums hit the strings`:''}. ${pct>=80?'Try it 10 bpm faster.':'Stay at this tempo until it feels easy.'}`}};
+ $('#rhGo').onclick=async()=>{if(st)return end(false);if(!await mic.start(S.click))return;const c=ctx,bd=60/bpm,an=new An(c.sampleRate),pat=[...item.p];
+  st={n:0,good:0,ghost:0,an,t0:c.currentTime+.4+4*bd,sub:(d,t)=>an.feed(d,t)};st.end=st.t0+60;mic.subs.add(st.sub);if(S.click)st.ck=schedClicks(c,st.t0,bd,st.end);sheetStop=()=>end(false);$('#rhGo').textContent='Stop';
+  an.on=o=>{if(!st)return;const sp=(o.t-st.t0)/bd*2;if(sp<-.5||o.t>st.end)return;const i=Math.round(sp),dev=(sp-i)*bd/2*1000,sl=((i%8)+8)%8,el=$(`#rhS [data-i="${sl}"]`);
+   if(pat[sl]==='.'){st.ghost++;el?.classList.add('bad')}else{st.n++;if(Math.abs(dev)<=40)st.good++;el?.classList.add(Math.abs(dev)<=40?'ok':'bad')}setTimeout(()=>el?.classList.remove('ok','bad'),180);
+   $('#rhV').className='verdict';$('#rhV').textContent=st.n?`${Math.round(st.good/st.n*100)}% on time${kind==='strum'?` · ghost hits ${st.ghost}`:''}`:''};
+  const lp=()=>{if(!st)return;st.raf=requestAnimationFrame(lp);const now=c.currentTime,bp=(now-st.t0)/bd;if(now>st.end)return end(true);
+   if(bp<0){$('#rhV').textContent=`Starting in ${Math.ceil(-bp)}`;return}const cur=Math.floor(bp*2)%8;$('#rhS').querySelectorAll('span').forEach((x,i)=>x.classList.toggle('at',i===cur))};lp()}}
+
+/* ---------- 3. chords: what to learn next, barre path, fills ---------- */
+const BARRE_PATH=[{c:'F',with:'C',steps:['Fmaj7','F~s','F~m','F']},{c:'Bm',with:'D',steps:['Bm7','Bm~s','Bm']}];
+const FILLS=[{c:'D',shapes:['D','Dsus4','D','Dsus2'],how:'On the last two beats of a D bar, add your pinky (Dsus4) then lift your middle finger (Dsus2), then back to D.'},
+ {c:'A',shapes:['A','Asus4','A','Asus2'],how:'Same trick on A. Very common in acoustic pop.'},{c:'C',shapes:['C','Cadd9'],how:'Swap between C and Cadd9 inside a bar for a ringing, modern sound.'}];
+function openChords(){const known=new Set(S.known);
+ const needs=songs.map(s=>({s,need:[...new Set(seqOf(s).map(x=>x.shape))].filter(c=>!known.has(c))}));
+ const cand=new Map();needs.forEach(({need})=>need.forEach(c=>{const v=cand.get(c)||{c,fin:0,in:0};v.in++;if(need.length===1)v.fin++;cand.set(c,v)}));
+ const sug=[...cand.values()].sort((x,y)=>y.fin-x.fin||y.in-x.in).slice(0,4);
+ sheet(`<div class="grab"></div><div class="ph"><h2>Chords</h2><button class="link" data-close>Done</button></div>
+ <div class="box"><h3>What to learn next</h3>${known.size?'':'<p class="small">Tap the chords you can already play below, and this fills in.</p>'}
+ ${known.size&&sug.length?sug.map(x=>`<p style="padding:6px 0"><b>${esc(lab(x.c))}</b> <span class="small">· ${x.fin?`finishes ${x.fin} song${x.fin>1?'s':''}`:`used in ${x.in} song${x.in>1?'s':''}`}</span></p>`).join(''):known.size?'<p class="small">You know every chord in your songs. Add more songs.</p>':''}
+ ${needs.filter(x=>!x.need.length).length&&known.size?`<p class="small" style="margin-top:6px">Playable now: ${needs.filter(x=>!x.need.length).map(x=>esc(x.s.title)).join(', ')}</p>`:''}</div>
+ <h3 class="sh">The core ten</h3><p class="small">These cover most pop songs. Tap the ones you can play cleanly.</p>
+ <div class="grid5" id="kn">${CORE.map(c=>`<button class="${known.has(c)?'kn':''}" data-c="${c}">${dia(c,56)}<b>${c}</b></button>`).join('')}</div>
+ <h3 class="sh">Barre path</h3><p class="small">Get to F and Bm in small steps. Each step is a one-minute change with a chord you know. Move on at 20 changes.</p>
+ ${BARRE_PATH.map(b=>`<div class="box" style="margin-top:8px"><h3>${b.c} with ${b.with}</h3><div class="steps">${b.steps.map((x,i)=>{const p=S.pairs[[b.with,x].sort().join('|')];return`<button data-bp="${b.with}|${x}" class="${p&&p.best>=20?'kn':''}">${dia(x,56)}<b>${esc(lab(x))}</b><span>${p?`best ${p.best}`:`step ${i+1}`}</span></button>`}).join('')}</div></div>`).join('')}
+ <h3 class="sh">Make chords move</h3><p class="small">Small finger changes inside a chord make simple strumming sound like a real arrangement.</p>
+ ${FILLS.map(f=>`<div class="box" style="margin-top:8px"><div class="steps">${f.shapes.map(x=>`<span>${dia(x,52)}<b>${x}</b></span>`).join('')}</div><p class="small" style="margin-top:6px">${f.how}</p></div>`).join('')}`);
+ $('#kn').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;S.known=known.has(c)?S.known.filter(x=>x!==c):[...S.known,c];save();openChords()};
+ document.querySelectorAll('[data-bp]').forEach(b=>b.onclick=()=>{const[x,y]=b.dataset.bp.split('|');openChanges(x,y)})}
+
+/* ---------- 4. by ear: the 1-4-5-6 trick ---------- */
+const KEYS={G:7,C:0,D:2,A:9},SEMI=[0,2,4,5,7,9],QUAL=['','m','m','','','m'];
+const PROGS=[[1,5,6,4],[1,6,4,5],[6,4,1,5],[1,4,5,4],[1,4,6,5],[4,1,5,6],[1,5,4,5],[6,5,4,5],[1,2,4,5],[1,4,1,5]];
+const degChord=(k,d)=>N[(KEYS[k]+SEMI[d-1])%12]+QUAL[d-1];
+const STD=[40,45,50,55,59,64],synth={};
+function voicing(name){const s=SH[shapeOf(name)];if(s)return[...s].map((c,i)=>c==='x'?null:STD[i]+ +c).filter(x=>x!=null);const p=parse(name),r=48+p.root,t=tones(p.q);return[r-12,r+t[1],r+t[2],r+12]}
+function chordBuf(name){const c=AC();if(synth[name])return synth[name];const sr=c.sampleRate,len=Math.floor(sr*2.4),out=new Float32Array(len);
+ voicing(name).forEach((m,i)=>{const f=440*2**((m-69)/12),L=Math.max(2,Math.round(sr/f)),b=new Float32Array(L);let pr=0;for(let k=0;k<L;k++){const r=Math.random()*2-1;b[k]=(r+pr)/2;pr=r}
+  const off=Math.floor(i*.014*sr);let p=0;for(let n=off;n<len;n++){const q=(p+1)%L,y=.997*.5*(b[p]+b[q]);out[n]+=b[p]*.16;b[p]=y;p=q}});
+ for(let n=len-2000;n<len;n++)out[n]*=(len-n)/2000;const ab=c.createBuffer(1,len,sr);ab.copyToChannel(out,0);return synth[name]=ab}
+function strum(name,t,g=1){const c=AC(),s=c.createBufferSource(),v=c.createGain();s.buffer=chordBuf(name);v.gain.value=g;s.connect(v);v.connect(c.destination);s.start(t);return s}
+function openEar(){let key='G',q=null,ans=[],playing=[],along=null;
+ const stopAll=()=>{playing.forEach(s=>{try{s.stop()}catch{}});playing=[];clearInterval(along);along=null;$('#erAlong')&&($('#erAlong').textContent='Play along')};
+ const play=(prog,loops=1)=>{stopAll();const c=AC(),bd=60/96,t=c.currentTime+.1;prog.forEach((d,i)=>{for(let l=0;l<loops;l++)for(let b=0;b<4;b++)playing.push(strum(degChord(q.key,d),t+((l*prog.length+i)*4+b)*bd,b===0?1:.7))})};
+ const table=()=>$('#erTab').innerHTML=[1,2,3,4,5,6].map(d=>`<div><span>${d}</span><b>${esc(lab(shapeOf(degChord(key,d))))}</b></div>`).join('');
+ const slots=()=>$('#erSl').innerHTML=[0,1,2,3].map(i=>`<span class="${q&&q.done?(ans[i]===q.prog[i]?'ok':'bad'):''}">${ans[i]??''}</span>`).join('');
+ sheet(`<div class="grab"></div><div class="ph"><h2>By ear</h2><button class="link" data-close>Done</button></div>
+ <p class="small">Most pop songs use just four chords from one key: 1, 4, 5 and 6. Find the song's home chord (that's 1), then the others are right there in the table. Learn to hear the pattern and you can follow songs you've never played.</p>
+ <div class="seg" id="erK" style="margin:12px 0">${Object.keys(KEYS).map(k=>`<button data-k="${k}" class="${k===key?'on':''}">Key of ${k}</button>`).join('')}</div>
+ <div class="tab6" id="erTab"></div>
+ <div class="box" style="margin-top:12px"><h3>Name that progression</h3><p class="small">Listen to four chords, then tap their numbers. It always starts on 1, 4 or 6.</p>
+  <div class="slots4" id="erSl"></div><div class="nums" id="erN">${[1,2,4,5,6].map(d=>`<button data-d="${d}">${d}</button>`).join('')}</div>
+  <p class="verdict" id="erV" style="min-height:22px;margin:8px 0"></p>
+  <div class="two"><button class="btn pri" id="erNew">New progression</button><button class="btn" id="erAgain">Play again</button></div>
+  <button class="btn" id="erAlong" style="width:100%;margin-top:8px">Play along</button><p class="small" id="erS" style="margin-top:8px"></p></div>`);
+ table();slots();$('#erS').textContent=S.ear.best?`Best streak ${S.ear.best}`:'';sheetStop=stopAll;
+ $('#erK').onclick=e=>{const b=e.target.closest('button');if(!b)return;key=b.dataset.k;$('#erK').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));table()};
+ $('#erNew').onclick=()=>{q={key,prog:PROGS[Math.floor(Math.random()*PROGS.length)],done:false};ans=[];slots();$('#erV').textContent='';play(q.prog,2)};
+ $('#erAgain').onclick=()=>{if(q)play(q.prog,1)};
+ $('#erN').onclick=e=>{const b=e.target.closest('button');if(!b||!q||q.done)return;ans.push(+b.dataset.d);if(ans.length===4){q.done=true;const ok=ans.every((d,i)=>d===q.prog[i]);S.ear.streak=ok?S.ear.streak+1:0;S.ear.best=Math.max(S.ear.best,S.ear.streak);save();
+  $('#erV').className='verdict '+(ok?'good':'off');$('#erV').textContent=`${ok?'Right':'It was'} ${q.prog.join(' ')}: ${q.prog.map(d=>lab(shapeOf(degChord(q.key,d)))).join(' ')}`;$('#erS').textContent=`Streak ${S.ear.streak} · best ${S.ear.best}`}slots()};
+ $('#erAlong').onclick=()=>{if(along){stopAll();return}if(!q)q={key,prog:PROGS[0],done:true};const loop=()=>play(q.prog,1);loop();along=setInterval(loop,60/96*16*1000);$('#erAlong').textContent='Stop';
+  $('#erV').className='verdict';$('#erV').textContent=`Strum along: ${q.prog.map(d=>lab(shapeOf(degChord(q.key,d)))).join(' → ')}`}}
+
+/* ---------- 5. your voice ---------- */
+function capture(sec,onTick){return new Promise(async res=>{if(!await mic.start(false))return res(null);const c=ctx,out=[],t1=c.currentTime+sec;let fr=0;
+ const lp=()=>{if(c.currentTime>t1){freeMic();sheetStop=null;return res(out)}requestAnimationFrame(lp);if(++fr%3)return;const f=acf(mic.latest(2048),c.sampleRate,1000);if(f>60&&f<1100){const m=12*Math.log2(f/440)+69;out.push(m);onTick&&onTick(m,t1-c.currentTime)}};lp()})}
+const stable=a=>{const s=[...a].sort((x,y)=>x-y);return s.length<6?null:s};
+function openVoice(){const s=cur();
+ sheet(`<div class="grab"></div><div class="ph"><h2>Your voice</h2><button class="link" data-close>Done</button></div>
+ <div class="box"><h3>1. Your range</h3><p class="small">Sing a relaxed "ahh" and hold it for 3 seconds. No straining.</p>
+  <div class="two" style="margin-top:8px"><button class="btn" id="vLo">Lowest comfy note</button><button class="btn" id="vHi">Highest comfy note</button></div>
+  <p class="verdict" id="vR" style="margin-top:8px"></p></div>
+ <div class="box"><h3>2. Fit "${esc(s.title)}"</h3><p class="small">Play or hum the song in your head, then sing the highest line of the chorus for 8 seconds. The app moves the key so that note sits just under your top, and picks the easiest shapes for the new key.</p>
+  <button class="btn pri" id="vFit" style="width:100%;margin-top:8px">Sing the high part</button><p class="verdict" id="vF" style="margin-top:8px"></p></div>
+ <p class="small">Many guys sing songs by female artists an octave lower. That's normal, just sing where it feels natural.</p>`);
+ const showR=()=>{const r=S.range;$('#vR').textContent=r&&r.lo&&r.hi?`Range ${nn(r.lo)} to ${nn(r.hi)}`:r?.lo?`Low ${nn(r.lo)}`:r?.hi?`High ${nn(r.hi)}`:''};showR();
+ const grab=async(which,btn)=>{btn.textContent='Listening…';const a=await capture(3.5,(m)=>{btn.textContent=nn(m)});btn.textContent=which==='lo'?'Lowest comfy note':'Highest comfy note';const st=stable(a||[]);if(!st){toast('Did not hear a steady note. Sing a bit louder');return}
+  S.range=Object.assign({},S.range,{[which]:st[st.length>>1]});save();showR()};
+ $('#vLo').onclick=e=>grab('lo',e.target);$('#vHi').onclick=e=>grab('hi',e.target);
+ $('#vFit').onclick=async e=>{if(!S.range?.hi){toast('Set your highest note first');return}const btn=e.target;btn.textContent='Singing… 8';
+  const a=await capture(8,(m,left)=>btn.textContent=`${nn(m)} · ${Math.ceil(left)}`);btn.textContent='Sing the high part';const st=stable(a||[]);if(!st){toast('Did not hear enough singing');return}
+  const top=st[Math.floor(st.length*.85)],diff=Math.max(-6,Math.min(6,Math.round(S.range.hi-1.5-top)));
+  if(Math.abs(diff)<1){$('#vF').className='verdict good';$('#vF').textContent=`Your high note was ${nn(top)}. This key already fits you.`;return}
+  s.key=(s.key||0)+diff;s.playCapo=bestCapo(s);save();const u=uniq(seqOf(s)).map(x=>x.shape).join(' ');
+  $('#vF').className='verdict good';$('#vF').textContent=`High note ${nn(top)}. Moved the key ${diff>0?'up':'down'} ${Math.abs(diff)}. Now: ${s.playCapo?`capo ${s.playCapo}, `:''}${u}`;renderPlay()}}
+
+/* ---------- Train hub ---------- */
+function dueSong(){const now=Date.now(),r=songs.filter(s=>s.status==='ready'&&(!s.lastPlayed||now-s.lastPlayed>5*864e5)).sort((a,b)=>(a.lastPlayed||0)-(b.lastPlayed||0));return r[0]?{s:r[0],due:true}:{s:songs.find(s=>s.id===S.cur&&s.status!=='ready')||songs.find(s=>s.status!=='ready')||songs[0],due:false}}
+function pickPat(){return PATS.find(p=>!S.pat[p.n]&&!p.pm)||PATS.filter(p=>!p.pm).sort((a,b)=>(S.pat[a.n]||0)-(S.pat[b.n]||0))[0]}
+function renderTrain(){const[a,b]=weakest(),pk=[a,b].sort().join('|'),pb=S.pairs[pk],pt=pickPat(),ds=dueSong();
+ const items=[{id:'chg',t:'One-minute changes',s:`${lab(a)} ↔ ${lab(b)}${pb?` · best ${pb.best}`:' · your weakest change'}`,go:()=>openChanges(a,b)},
+  {id:'strum',t:'Strum pattern',s:`${pt.n} · keep your hand moving`,go:()=>openRhythm('strum',pt)},
+  {id:'song',t:ds.due?'Keep a song fresh':'Run through a song',s:`${ds.s.title} · don't stop, whatever happens`,go:()=>{S.cur=ds.s.id;temp=null;save();location.hash='play'}}];
+ const n=items.filter(x=>isDone(x.id)).length;$('#todayN').textContent=`${n} of 3 done today`;
+ $('#today').innerHTML=items.map((x,i)=>`<div class="item ${isDone(x.id)?'done':''}"><span class="num">${isDone(x.id)?'✓':i+1}</span><button data-go="${i}"><b>${esc(x.t)}</b><span class="small">${esc(x.s)}</span></button></div>`).join('');
+ $('#today').querySelectorAll('[data-go]').forEach(bt=>bt.onclick=()=>items[+bt.dataset.go].go());
+ const ready=songs.filter(s=>s.status==='ready').length;$('#readyN').innerHTML=`<b>${ready}</b> of 10 songs party-ready`;$('#readyBar').style.width=Math.min(100,ready*10)+'%';
+ const tools=[['Chord changes','Two chords, 60 seconds, count the switches',()=>openChanges()],['Strum patterns','Seven patterns with ghost strums',()=>openRhythm('strum')],['Chords','What to learn next, barre path, fills',openChords],['By ear','The 1-4-5-6 trick for any song',openEar],['Your voice','Your range and the right key',openVoice],['Fingerpicking','Three patterns to start with',()=>openRhythm('pick')]];
+ $('#tools').innerHTML=tools.map((x,i)=>`<button data-t="${i}"><b>${x[0]}</b><span>${x[1]}</span></button>`).join('');$('#tools').querySelectorAll('button').forEach(b=>b.onclick=()=>tools[+b.dataset.t][2]())}
+
 /* ---------- routing ---------- */
-function route(){const v=(location.hash||'#play').slice(1);const ok=['songs','play','tune','takes'].includes(v)?v:'play';
+function route(){const v=(location.hash||'#train').slice(1);const ok=['train','songs','play','tune','takes'].includes(v)?v:'train';
  if(R.on&&ok!=='play'){location.hash='play';return}
  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+ok));document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===ok));
- if(ok!=='tune'&&T.on)tuneStop();if(ok==='tune')renderStrs(-1);if(ok==='songs')renderSongs();if(ok==='takes')renderTakes();if(ok==='play')renderPlay()}
+ if(ok!=='tune'&&T.on)tuneStop();if(ok==='tune')renderStrs(-1);if(ok==='songs')renderSongs();if(ok==='takes')renderTakes();if(ok==='train')renderTrain();if(ok==='play')renderPlay()}
 addEventListener('hashchange',route);route();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
